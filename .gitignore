@@ -1,0 +1,16 @@
+# Mac
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Drafts and scratch
+drafts/
+scratch/
+*.draft.md
+
+# Sensitive
+*.env
+*.local
+credentials/
