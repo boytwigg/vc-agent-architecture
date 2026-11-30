@@ -135,7 +135,7 @@ vc-agent-architecture/
 
 **Built by [Alex Malebranche](https://github.com/boytwigg) at [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI)**
 
-Want something like this for your firm? **[me@boytwigg.ai](mailto:me@boytwigg.ai)** · [boytwigg.ai](https://www.boytwigg.ai)
+Want something like this for your firm? **[Book a call](https://boytwigg.youcanbook.me/)** · [me@boytwigg.ai](mailto:me@boytwigg.ai) · [boytwigg.ai](https://www.boytwigg.ai)
 
 [![Docs check](https://github.com/boytwigg/vc-agent-architecture/actions/workflows/docs-check.yml/badge.svg)](https://github.com/boytwigg/vc-agent-architecture/actions/workflows/docs-check.yml)
 
