@@ -137,6 +137,8 @@ vc-agent-architecture/
 
 Want something like this for your firm? **[me@boytwigg.ai](mailto:me@boytwigg.ai)** · [boytwigg.ai](https://www.boytwigg.ai)
 
+[![Docs check](https://github.com/boytwigg/vc-agent-architecture/actions/workflows/docs-check.yml/badge.svg)](https://github.com/boytwigg/vc-agent-architecture/actions/workflows/docs-check.yml)
+
 <sub>© 2026 BoyTwigg AI LLC. Shared for portfolio purposes. Client-identifying information has been removed.</sub>
 
 </div>
