@@ -1,98 +1,142 @@
+<div align="center">
+
 # VC Agent Architecture
 
-**Reference architecture for multi-agent AI systems supporting venture capital operations.**
+**Five specialized AI agents covering a venture firm's operations, with partners making every call.**
 
-This repo documents a battle-tested pattern for deploying coordinated AI agents inside a venture capital firm. It covers the five functional areas that every venture firm runs (deal flow, fund operations, portfolio support, internal operations, and education), how to structure agents around them, how to sequence the rollout, and how to handle the privacy and human-in-the-loop concerns that determine whether a system like this actually gets adopted by partners.
+A reference architecture drawn from production work with venture clients, kept generic so it fits firms of any size or stage.
 
-The patterns here come from production work with venture clients. The repo deliberately keeps the patterns generic so they translate across firms of different sizes, stages, and structures.
+**[See it in 60 seconds](#see-it-in-60-seconds)** · **[How it works](#how-it-works)** · **[Key decisions](#key-decisions)** · **[Patterns](#what-i-built)**
 
-> This is a reference architecture, not a turnkey product. Specific implementations require calibration to each firm's partners, workflows, and risk tolerance. For engagement inquiries: **me@boytwigg.com**
+</div>
 
----
+<p align="center"><img src="assets/cover.png" alt="VC Agent Architecture: five AI agents covering a venture firm's operations" width="100%"></p>
 
-## Why this exists
+> A reference architecture, not a turnkey product. Each deployment is calibrated to the firm's partners, workflows and risk tolerance. Client names, prompts and proprietary criteria are left out on purpose.
 
-Most venture firms attempting AI integration fall into one of two failure modes:
+## See it in 60 seconds
 
-1. **Single-agent overload.** They deploy one "do everything" agent that handles deal flow, portfolio updates, LP communications, and operations all at once. It drifts. It forgets. It becomes a liability.
+| If you want to see... | Open |
+|---|---|
+| The five-agent topology and how data flows between agents | [docs/architecture-overview.md](docs/architecture-overview.md) |
+| The privacy model, usually the blocker for partner adoption | [docs/privacy-framework.md](docs/privacy-framework.md) |
+| Where automation ends and partner judgment begins | [patterns/human-in-the-loop-boundaries.md](patterns/human-in-the-loop-boundaries.md) |
+| Why the agents roll out one at a time | [docs/phased-deployment.md](docs/phased-deployment.md) |
 
-2. **Tool sprawl without architecture.** They subscribe to ten AI tools, none of which talk to each other. Deal flow data lives in one place, portfolio data in another, LP data in a third. The partners spend more time switching contexts than the AI saves them.
+## At a glance
 
-The reference architecture in this repo addresses both failure modes. It uses **specialized agents** with clear functional boundaries, **explicit coordination protocols** between agents, and a **phased rollout sequence** that prevents the team from drowning in too many new systems at once.
+| | |
+|---|---|
+| **Built for** | Pre-seed and seed venture firms |
+| **What it does** | Assigns one specialized agent to each of a venture firm's five operating areas |
+| **Scope** | 5 agents, 5 architecture docs, 3 reusable patterns |
+| **Stack** | Platform-agnostic. Production builds paired an adaptive agent platform with a workflow engine and the firm's CRM. |
+| **My role** | Designed the architecture, the agent roster, the privacy model and the rollout plan |
 
----
+## The problem
 
-## The five functional areas
+Most venture firms trying AI fall into one of two traps.
 
-Every venture firm, regardless of size or stage, runs five core operational areas:
+**Single-agent overload.** One "do everything" agent handles deal flow, portfolio updates, LP communications and operations. It drifts. It forgets. It becomes a liability.
 
-| Area | What it covers |
-|------|----------------|
-| **Deal Flow** | Inbound and outbound deal sourcing, evaluation, pipeline management, scout/referral integration |
-| **Fund Operations** | LP engagement, capital calls, distributions, legal review, fund reporting, fundraise preparation |
-| **Portfolio Support** | Company monitoring, founder support, board prep, warm intro facilitation, Series A preparation |
-| **Internal Operations** | Calendar intelligence, meeting capture (opt-in), email routing, daily briefs, cross-agent coordination |
-| **Education / Fellowship** | Fellowship program logistics, content delivery, alumni relations |
+**Tool sprawl without architecture.** Ten AI tools, none of which talk to each other. Deal data lives in one place, portfolio data in another, LP data in a third. Partners spend more time switching contexts than the AI saves them.
 
-The reference architecture assigns one specialized agent to each area. The agents share context through structured handoffs, not by accessing each other's data directly.
+## What I built
 
----
+One agent per operating area, plus the rules that keep them working together.
 
-## What this repo contains
+| Area | What its agent covers |
+|---|---|
+| **Deal Flow** | Inbound and outbound sourcing, evaluation, pipeline management, scout and referral intake |
+| **Fund Operations** | LP engagement, capital calls, distributions, legal review, fund reporting, fundraise prep |
+| **Portfolio Support** | Company monitoring, founder support, board prep, warm intros, Series A prep |
+| **Internal Operations** | Calendar intelligence, opt-in meeting capture, email routing, daily briefs |
+| **Education and Fellowship** | Program logistics, content delivery, alumni relations |
 
-### Architecture
+**Reusable patterns**
+- **[Two-track portfolio support.](patterns/two-track-portfolio-support.md)** Pre-seed-to-seed and seed-to-Series-A companies need different workflows.
+- **[Force-push pipeline.](patterns/force-push-pipeline.md)** Automatic escalation keeps deals from going stale.
+- **[Human-in-the-loop boundaries.](patterns/human-in-the-loop-boundaries.md)** The agent drafts the one-pager. The partner owns the conviction.
 
-- **[`docs/architecture-overview.md`](docs/architecture-overview.md)** — The five-agent topology, data flow between agents, and core design principles
-- **[`docs/agent-roster-pattern.md`](docs/agent-roster-pattern.md)** — The naming convention pattern (functional letter matches agent identifier) and why it matters for adoption
-- **[`docs/phased-deployment.md`](docs/phased-deployment.md)** — Why you build agents sequentially, not in parallel, and how to sequence the rollout
-- **[`docs/privacy-framework.md`](docs/privacy-framework.md)** — Privacy-by-design for operations agents: opt-in capture, tagged-email-only access, separate briefs per partner
-- **[`docs/coordination-protocols.md`](docs/coordination-protocols.md)** — How agents hand off work to each other without duplicating effort or stepping on partner relationships
+## How it works
 
-### Patterns
+```mermaid
+flowchart TB
+    P[Partners<br/>human judgment layer]
+    P --> D[Deal Flow]
+    P --> F[Fund Operations]
+    P --> PO[Portfolio Support]
+    P --> O[Internal Operations]
+    P --> E[Education and Fellowship]
+    O -. structured handoffs .-> D
+    O -. structured handoffs .-> F
+    O -. structured handoffs .-> PO
+    E -. fellow matches .-> PO
+```
 
-- **[`patterns/two-track-portfolio-support.md`](patterns/two-track-portfolio-support.md)** — Why pre-seed-to-seed support and seed-to-Series-A support require different agent workflows
-- **[`patterns/force-push-pipeline.md`](patterns/force-push-pipeline.md)** — Preventing deal flow stagnation through automatic escalation logic
-- **[`patterns/human-in-the-loop-boundaries.md`](patterns/human-in-the-loop-boundaries.md)** — Where automation ends and partner judgment must begin (the one-pager problem)
+Each agent owns one area. Internal Operations routes context from calendars, email and opt-in meetings to the agent that needs it. Agents share context through structured handoffs, never by reading each other's data directly.
 
----
+Full detail: [architecture overview](docs/architecture-overview.md) and [coordination protocols](docs/coordination-protocols.md).
 
-## How to read this
+## Key decisions
 
-If you are evaluating this pattern for your own firm, the recommended reading order is:
+**1. Specialization over one big agent.** Narrow agents are easier to prompt, debug and improve. A generalist drifts on everything at once.
 
-1. **Architecture overview** to understand the topology
-2. **Phased deployment** to understand the sequencing philosophy
-3. **Privacy framework** to understand the trust foundation (this is usually the blocker for partner adoption)
-4. **Coordination protocols** to understand how the agents work together
-5. **Patterns** in any order, as they apply to your specific situation
+**2. Handoffs, not shared state.** Agents pass structured outputs to each other. That keeps ownership clear and stops one agent from breaking another's data.
 
-If you are evaluating this pattern as a hiring manager or potential consulting client, the architecture overview and privacy framework will give you the clearest signal of design rigor.
+**3. Privacy as part of the design.** Tagged email addresses only, opt-in meeting capture only, private calendar items excluded and a separate brief for each partner. See the [privacy framework](docs/privacy-framework.md).
 
----
+**4. Roll out one agent at a time.** Each agent reaches production quality before the next one starts. Parallel builds stall because nobody gets the attention they need. See [phased deployment](docs/phased-deployment.md).
 
-## What is NOT in this repo
+**5. Names partners will remember.** Each agent's name starts with the letter of its function. Adoption depends on partners knowing who does what. See the [agent roster pattern](docs/agent-roster-pattern.md).
 
-To protect client confidentiality and proprietary methodology, the following are not published:
+## What it can and cannot do
 
-- Specific client firm names, partner names, or LP information
-- Production system prompts deployed for specific clients
-- Specific scoring rubrics, investment thesis content, or proprietary decision criteria
-- Integration credentials, tool configurations, or workflow IDs
+**It can**
+- Triage inbound deals and keep the pipeline moving
+- Keep LP relationships on a steady touchpoint cadence
+- Prepare board packages, briefs and first drafts
+- Route context from meetings and email to the right agent
+
+**It cannot, by design**
+- Make an investment decision. Partners make every call.
+- Capture a meeting or read an inbox without explicit opt-in
+- Replace an analyst's judgment or relationships. It handles volume and consistency.
+
+## Repository contents
+
+```
+vc-agent-architecture/
+├── README.md
+├── assets/                          Cover image
+├── docs/
+│   ├── architecture-overview.md     Topology, data flow, design principles
+│   ├── agent-roster-pattern.md      The naming pattern and why it drives adoption
+│   ├── phased-deployment.md         Sequencing the rollout
+│   ├── privacy-framework.md         Opt-in capture, tagged email, separate briefs
+│   └── coordination-protocols.md    How agents hand off work
+└── patterns/
+    ├── two-track-portfolio-support.md
+    ├── force-push-pipeline.md
+    └── human-in-the-loop-boundaries.md
+```
+
+## What's not in this repo
+
+- Client firm names, partner names or LP information
+- Production system prompts
+- Scoring rubrics, investment thesis content or proprietary criteria
+- Credentials, tool configurations or workflow IDs
 - Portfolio company data of any kind
 
-If you are interested in adapting this architecture for your firm, the work involves calibrating it to your specific partners, thesis, workflows, and risk tolerance. Reach out: **me@boytwigg.com**
-
 ---
 
-## About
+<div align="center">
 
-This reference architecture is developed and maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting), an operations design and AI agent architecture practice working with VC firms, executives, and small businesses.
+**Built by [Alex Malebranche](https://github.com/boytwigg) at [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI)**
 
-**Author:** Alex Malebranche · [boytwigg.com](https://boytwigg.com)
+Want something like this for your firm? **[me@boytwigg.ai](mailto:me@boytwigg.ai)** · [boytwigg.ai](https://www.boytwigg.ai)
 
-Related repositories:
-- [BoyTwigg-Consulting](https://github.com/boytwigg/BoyTwigg-Consulting) — The consulting practice overview and engagement portfolio
+<sub>© 2026 BoyTwigg AI LLC. Shared for portfolio purposes. Client-identifying information has been removed.</sub>
 
----
-
-*Last updated: May 2026*
+</div>
