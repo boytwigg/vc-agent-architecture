@@ -231,10 +231,10 @@ The right boundary is firm-specific and evolves over time. Calibrate as the part
 
 ## Related reading
 
-- [Architecture Overview](../docs/architecture-overview.md) — Why partners sit above the agents
-- [Privacy Framework](../docs/privacy-framework.md) — Human review for privacy-sensitive outputs
-- [Force-Push Pipeline](force-push-pipeline.md) — Force-push decisions are explicitly Zone 2
+- [Architecture Overview](../docs/architecture-overview.md): Why partners sit above the agents
+- [Privacy Framework](../docs/privacy-framework.md): Human review for privacy-sensitive outputs
+- [Force-Push Pipeline](force-push-pipeline.md): Force-push decisions are explicitly Zone 2
 
 ---
 
-*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting).*
+*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI).*

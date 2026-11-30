@@ -172,10 +172,10 @@ Resolving these before the build starts prevents mid-deployment surprises.
 
 ## Related reading
 
-- [Architecture Overview](architecture-overview.md) — The five-agent topology
-- [Privacy Framework](privacy-framework.md) — The pre-deployment settings reviews
-- [Coordination Protocols](coordination-protocols.md) — How sequential agents hand off work
+- [Architecture Overview](architecture-overview.md): The five-agent topology
+- [Privacy Framework](privacy-framework.md): The pre-deployment settings reviews
+- [Coordination Protocols](coordination-protocols.md): How sequential agents hand off work
 
 ---
 
-*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting).*
+*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI).*

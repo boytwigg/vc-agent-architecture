@@ -172,11 +172,11 @@ A few important boundaries:
 
 ## Related reading
 
-- [Agent Roster Pattern](agent-roster-pattern.md) — Why the naming convention matters
-- [Phased Deployment](phased-deployment.md) — How to sequence the rollout
-- [Privacy Framework](privacy-framework.md) — The trust foundation
-- [Coordination Protocols](coordination-protocols.md) — How agents hand off work
+- [Agent Roster Pattern](agent-roster-pattern.md): Why the naming convention matters
+- [Phased Deployment](phased-deployment.md): How to sequence the rollout
+- [Privacy Framework](privacy-framework.md): The trust foundation
+- [Coordination Protocols](coordination-protocols.md): How agents hand off work
 
 ---
 
-*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting).*
+*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI).*

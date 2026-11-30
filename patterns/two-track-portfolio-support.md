@@ -179,10 +179,10 @@ A few practical considerations:
 
 ## Related reading
 
-- [Architecture Overview](../docs/architecture-overview.md) — Portfolio Intelligence Agent scope
-- [Coordination Protocols](../docs/coordination-protocols.md) — Cross-agent handoffs for LP intros
-- [Human-in-the-Loop Boundaries](human-in-the-loop-boundaries.md) — Where partner judgment is required
+- [Architecture Overview](../docs/architecture-overview.md): Portfolio Intelligence Agent scope
+- [Coordination Protocols](../docs/coordination-protocols.md): Cross-agent handoffs for LP intros
+- [Human-in-the-Loop Boundaries](human-in-the-loop-boundaries.md): Where partner judgment is required
 
 ---
 
-*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting).*
+*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI).*

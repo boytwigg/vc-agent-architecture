@@ -109,9 +109,9 @@ The principle is the same: when the agent name maps to its function, adoption ac
 
 ## Related reading
 
-- [Architecture Overview](architecture-overview.md) — The five-agent topology
-- [Coordination Protocols](coordination-protocols.md) — How named agents hand off work
+- [Architecture Overview](architecture-overview.md): The five-agent topology
+- [Coordination Protocols](coordination-protocols.md): How named agents hand off work
 
 ---
 
-*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting).*
+*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI).*

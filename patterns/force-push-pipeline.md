@@ -162,10 +162,10 @@ The default 7-day, score-above-3 window is a starting point. Adjust based on wha
 
 ## Related reading
 
-- [Architecture Overview](../docs/architecture-overview.md) — Deal Flow Agent scope
-- [Coordination Protocols](../docs/coordination-protocols.md) — How force-push notifications flow to partners
-- [Human-in-the-Loop Boundaries](human-in-the-loop-boundaries.md) — What the partner decides vs what the agent decides
+- [Architecture Overview](../docs/architecture-overview.md): Deal Flow Agent scope
+- [Coordination Protocols](../docs/coordination-protocols.md): How force-push notifications flow to partners
+- [Human-in-the-Loop Boundaries](human-in-the-loop-boundaries.md): What the partner decides vs what the agent decides
 
 ---
 
-*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting).*
+*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI).*

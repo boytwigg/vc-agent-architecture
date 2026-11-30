@@ -194,10 +194,10 @@ Build for the long game. The discipline pays off.
 
 ## Related reading
 
-- [Architecture Overview](architecture-overview.md) — Why Internal Operations is Priority 4, not Priority 1
-- [Phased Deployment](phased-deployment.md) — The settings review pre-requisites
-- [Human-in-the-Loop Boundaries](../patterns/human-in-the-loop-boundaries.md) — Where review is required
+- [Architecture Overview](architecture-overview.md): Why Internal Operations is Priority 4, not Priority 1
+- [Phased Deployment](phased-deployment.md): The settings review pre-requisites
+- [Human-in-the-Loop Boundaries](../patterns/human-in-the-loop-boundaries.md): Where review is required
 
 ---
 
-*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg Consulting](https://github.com/boytwigg/BoyTwigg-Consulting).*
+*Part of the [VC Agent Architecture](../README.md) reference, maintained by [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI).*
